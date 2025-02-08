@@ -1,9 +1,5 @@
-#include <getopt.h>
-#include <stdlib.h>
-#include <unistd.h>
-#include <stdio.h>
-#include <math.h>
-#include <errno.h>
+#include "cachesim.h"
+
 // other headers as needed
 
 #define ADDRESS_LENGTH 64  // 64-bit memory addressing
@@ -42,6 +38,7 @@ void print_usage(char* argv[])
 /*
  * starting point
  */
+
 int main(int argc, char* argv[])
 {
 	// complete your simulator
