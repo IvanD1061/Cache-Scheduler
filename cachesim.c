@@ -79,6 +79,67 @@ int read_write(Cache *cache, MemoryAccess memAccess)
     return -1; // Return Eviction Value
 }
 
+void preformAccess(Cache *cache, MemoryAccess memAccess, CacheStats *stats, CLOptions options)
+{
+    char str[64]; 
+
+
+    if (memAccess.operation == DATA_LOAD || memAccess.operation == DATA_STORE || memAccess.operation == DATA_MODIFY)
+    {
+
+        int result = read_write(cache, memAccess);
+        switch (result)
+        {
+        case 1:
+            strcpy(str, "hit");
+            stats->hits++;
+            break;
+        case 0:
+            strcpy(str, "miss");
+            stats->misses++;
+            break;
+        case -1:
+            strcpy(str, "miss eviction");
+            stats->evictions++;
+            stats->misses++;
+            break;
+        default:
+            break;
+        }
+    }
+
+    if (memAccess.operation == DATA_MODIFY)
+    {
+        int result = read_write(cache, memAccess);
+        switch (result)
+        {
+        case 1:
+            strcat(str, " hit");
+            stats->hits++;
+            break;
+        case 0:
+            strcat(str, " miss");
+            stats->misses++;
+            break;
+        case -1:
+            strcat(str, " miss eviction");
+            stats->evictions++;
+            stats->misses++;
+            break;
+        default:
+            break;
+        }
+    }
+
+    // Print the memory access if verbose is enabled
+    if (options.verbose == 1)
+    {
+        print_memAccess(memAccess);
+        printf("%s\n", str);
+    }
+}
+
+
 int main(int argc, char* argv[])
 {
     return 0;
