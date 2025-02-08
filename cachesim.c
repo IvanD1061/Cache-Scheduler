@@ -139,6 +139,13 @@ void preformAccess(Cache *cache, MemoryAccess memAccess, CacheStats *stats, CLOp
     }
 }
 
+void printCacheStats(CacheStats stats)
+{
+    printf("Hits: %d ", stats.hits);
+    printf("Misses: %d ", stats.misses);
+    printf("Evictions: %d\n", stats.evictions);
+}
+
 
 int main(int argc, char* argv[])
 {
