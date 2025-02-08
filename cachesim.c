@@ -38,6 +38,36 @@ void print_usage(char* argv[])
 /*
  * starting point
  */
+Cache createCache(int s, int E, int b)
+{
+    Cache cache;
+    cache.indexBits = s;
+    cache.lineCount = E;
+    cache.offsetBits = b;
+    cache.setsLen = (int)pow(2, s);
+    cache.sets = (CacheSet *)malloc(sizeof(CacheSet) * cache.setsLen);  
+
+    for (int i = 0; i < cache.setsLen; i++)
+    {
+        cache.sets[i].lines = (CacheLine *)malloc(sizeof(CacheLine) * cache.lineCount); 
+        for (int j = 0; j < cache.lineCount; j++)
+        {
+            cache.sets[i].lines[j].valid = 0;
+            cache.sets[i].lines[j].tag = 0;
+            cache.sets[i].lines[j].time = 0;
+        }
+    }
+    return cache;
+}
+
+CacheStats initCacheStats()
+{
+    CacheStats stats;
+    stats.hits = 0;
+    stats.misses = 0;
+    stats.evictions = 0;
+    return stats;
+}
 
 int main(int argc, char* argv[])
 {
