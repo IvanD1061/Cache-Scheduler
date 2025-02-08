@@ -4,7 +4,20 @@
 #include <stdlib.h>
 #include <getopt.h> 
 #include "cachesim.h"
-    
+#ifdef __APPLE__
+#define int64 long long
+#elif __windows__
+#define int64 long long
+#else
+#define int64 long
+#endif
+#ifdef __APPLE__
+#define F_ADDRESS "%llx"
+#else
+#define F_ADDRESS "%lx"
+#endif
+
+
 
 typedef enum
 {
