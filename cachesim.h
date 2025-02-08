@@ -9,3 +9,31 @@
 
 
 #define ADDRESS_LENGTH 64  
+
+typedef struct CacheLine
+{
+    int valid;
+    int tag;
+    time_t time; 
+} CacheLine;
+
+typedef struct CacheSet
+{
+    struct CacheLine *lines;
+} CacheSet;
+
+typedef struct Cache
+{
+    int indexBits;
+    int lineCount;
+    int offsetBits;
+    int setsLen;   
+    CacheSet *sets;
+} Cache;
+
+typedef struct CacheStats
+{
+    int hits;
+    int misses;
+    int evictions;
+} CacheStats;
