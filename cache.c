@@ -67,3 +67,29 @@ void print_usage(char* argv[])
     printf("  linux>  %s -v -s 8 -E 2 -b 4 -t traces/trace01.dat\n", argv[0]);
     exit(0);
 }
+void print_CLOptions(CLOptions options)
+{
+    printf("Printing Command Line Options:\n");
+    printf("Verbose: %d\n", options.verbose);
+    printf("s: %d\n", options.s);
+    printf("E: %d\n", options.E);
+    printf("b: %d\n", options.b);
+    printf("Tracefile: %s\n", options.tracefile);
+}
+
+MemoryAccess getAccess(FILE *trace_file)
+{
+    MemoryAccess memAccess = {NONE, 0, 0};
+    char op_char;
+    int64 address;
+    int size;
+
+    if (fscanf(trace_file, " %c " F_ADDRESS ",%d", &op_char, &address, &size) != EOF)
+
+    {
+        memAccess.operation = parse_operation(op_char);
+        memAccess.address = address;
+        memAccess.size = size;
+    }
+    return memAccess;
+}
