@@ -93,3 +93,37 @@ MemoryAccess getAccess(FILE *trace_file)
     }
     return memAccess;
 }
+
+CLOptions getCommandLineArgs(int argc, char *argv[])
+{
+    CLOptions options = {0, -1, -1, -1, "", 0, 0};
+    int opt;
+    while ((opt = getopt(argc, argv, "hvs:E:b:t:")) != -1)
+    {
+        switch (opt)
+        {
+        case 'h':
+            print_usage(argv);
+            break;
+        case 'v':
+            options.verbose = 1;
+            break;
+        case 's':
+            options.s = atoi(optarg);
+            break;
+        case 'E':
+            options.E = atoi(optarg);
+            break;
+        case 'b':
+            options.b = atoi(optarg);
+            break;
+        case 't':
+            strcpy(options.tracefile, optarg);
+            break;
+        default:
+            options.err = 1;
+            break;
+        }
+    }
+    return options;
+}
