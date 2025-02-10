@@ -3,7 +3,7 @@
 #include <string.h>
 #include <stdlib.h>
 #include <getopt.h> 
-#include "cachesim.h"
+
 #ifdef __APPLE__
 #define int64 long long
 #elif __windows__
@@ -45,3 +45,4 @@ typedef struct
     int verbose;
     int err;
 } CLOptions;
+

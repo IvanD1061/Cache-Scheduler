@@ -6,7 +6,7 @@
 #include <errno.h>
 #include <time.h>
 #include <string.h>
-
+#include "cache.h"
 
 #define ADDRESS_LENGTH 64  
 
@@ -37,3 +37,4 @@ typedef struct CacheStats
     int misses;
     int evictions;
 } CacheStats;
+

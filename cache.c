@@ -48,10 +48,6 @@ void print_summary(int hits, int misses, int evictions)
 {
     printf("hits:%d misses:%d evictions:%d\n", hits, misses, evictions);
 }
-
-/*
- * print usage info
- */
 void print_usage(char* argv[])
 {
     printf("Usage: %s [-hv] -s <num> -E <num> -b <num> -t <file>\n", argv[0]);
