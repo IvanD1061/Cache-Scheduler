@@ -38,3 +38,12 @@ typedef struct CacheStats
     int evictions;
 } CacheStats;
 
+extern Cache createCache(int s, int E, int b);
+
+extern CacheStats initCacheStats();
+
+
+extern void preformAccess(Cache *cache, MemoryAccess memAccess, CacheStats *stats, CLOptions options);
+
+
+extern void printCacheStats(CacheStats stats);

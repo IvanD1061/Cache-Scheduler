@@ -46,3 +46,14 @@ typedef struct
     int err;
 } CLOptions;
 
+extern CLOptions getCommandLineArgs(int argc, char *argv[]);
+
+
+extern MemoryAccess getAccess(FILE *tracefile);
+
+extern void print_summary(int hits, int misses, int evictions);
+
+
+extern void print_memAccess(MemoryAccess operation);
+
+extern void print_CLOptions(CLOptions options);
